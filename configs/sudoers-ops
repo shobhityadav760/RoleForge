@@ -1,0 +1,19 @@
+# Scoped least-privilege sudoers drop-in
+# Install to: /etc/sudoers.d/ops  (mode 0440, owner root:root)
+# Validate with: visudo -cf /etc/sudoers.d/ops
+#
+# Production rule of thumb:
+#   Prefer explicit command aliases over `ALL=(ALL) NOPASSWD: ALL`.
+
+Cmnd_Alias SERVICE_READ = /usr/bin/systemctl status *, /usr/bin/journalctl -u *
+Cmnd_Alias WEB_RESTART  = /usr/bin/systemctl restart httpd, /usr/bin/systemctl reload httpd
+Cmnd_Alias AUDIT_CMDS   = /usr/local/bin/mysearch
+
+# Full administrative group requires password authentication (safer than NOPASSWD: ALL)
+%sysadmin ALL=(ALL) ALL
+
+# Auditors can only run read-only status checks and the approved audit script
+%auditors ALL=(root) NOPASSWD: SERVICE_READ, AUDIT_CMDS
+
+# Developers can only restart httpd after config validation
+%devs ALL=(root) WEB_RESTART
