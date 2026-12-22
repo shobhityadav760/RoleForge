@@ -45,6 +45,9 @@ sudo ./scripts/verify.sh
 
 > **Security Note:** This script intentionally does **not** hardcode passwords like `atenorth` in plaintext. Set initial passwords interactively (`passwd <user>`), force rotation (`chage -d 0 <user>`), or deploy SSH public keys.
 
+## EC2 Verification Screenshot
+![RoleForge EC2 dry-run output](docs/screenshots/ec2-provision-dry-run.jpg)
+
 ## Interview Talking Points
 1. **Why `chmod 2770` instead of `chmod 770`?**  
    The leading `2` sets the **SGID** bit on the directory so every newly created file/subdirectory inherits the directory's group (`sysadmin`, `devs`, etc.) rather than the creator's primary group.
